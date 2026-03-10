@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Angel Beauty Care | Premium Beauty Salon | Haldwani</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --white: #ffffff;
+            --off-white: #fafafa;
+            --cream: #fff8f5;
+            --gold: #d4af37;
+            --gold-light: #f4e8c1;
+            --gold-dark: #b8941f;
+            --pink: #ffe4e1;
+            --pink-soft: #fff0f5;
+            --pink-dark: #ffb6c1;
+            --black: #1a1a1a;
+            --gray: #666666;
+            --gray-light: #999999;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--white);
+            color: var(--black);
+            overflow-x: hidden;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--off-white);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, var(--gold), var(--gold-dark));
+            border-radius: 4px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        nav.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 15px 5%;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--black);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 20px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--black);
+            text-decoration: none;
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 500;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--gold), var(--pink-dark));
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-dark);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            padding: 12px 28px;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            color: var(--white);
+            border: none;
+            border-radius: 30px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .mobile-menu span {
+            width: 28px;
+            height: 2px;
+            background: var(--gold);
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,248,245,0.9) 100%),
+                        url('https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1920&q=80') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 50%, rgba(255,228,225,0.4) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 80%, rgba(212,175,55,0.1) 0%, transparent 40%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 0 30px;
+        }
+
+        .hero-tag {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            color: var(--gold-dark);
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.3s forwards;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(42px, 8vw, 80px);
+            font-weight: 500;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            color: var(--black);
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.6s forwards;
+        }
+
+        .hero-title span {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .hero-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(20px, 3vw, 28px);
+            color: var(--gray);
+            font-weight: 400;
+            margin-bottom: 50px;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.9s forwards;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 22px 50px;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            font-size: 14px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            animation: fadeInUp 1s ease 1.2s forwards;
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.3);
+        }
+
+        .hero-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 25px 50px rgba(212, 175, 55, 0.4);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .scroll-indicator span {
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold-dark);
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 50px;
+            background: linear-gradient(to bottom, var(--gold), transparent);
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollPulse {
+            0%, 100% { opacity: 0.3; transform: scaleY(0.5); }
+            50% { opacity: 1; transform: scaleY(1); }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 100px 5%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-tag {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 16px;
+            color: var(--gold-dark);
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 500;
+            color: var(--black);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--pink-dark));
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--off-white);
+            position: relative;
+        }
+
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 550px;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            inset: 15px;
+            border: 2px solid var(--gold);
+            border-radius: 15px;
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0.6;
+        }
+
+        .about-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            margin-bottom: 25px;
+            color: var(--black);
+            line-height: 1.3;
+        }
+
+        .about-content h3 span {
+            color: var(--gold);
+        }
+
+        .about-content p {
+            font-size: 16px;
+            line-height: 1.9;
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        .feature-box {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px;
+            background: var(--white);
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(212,175,55,0.15);
+        }
+
+        .feature-box .icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--pink-soft) 0%, var(--pink) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .feature-box h4 {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--black);
+        }
+
+        /* Services Section */
+        .services {
+            background: var(--white);
+            position: relative;
+        }
+
+        .services::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 80% 20%, rgba(255,228,225,0.3) 0%, transparent 40%);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-card {
+            background: var(--white);
+            border: 1px solid rgba(212,175,55,0.15);
+            border-radius: 20px;
+            padding: 35px 30px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: center;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold), var(--pink-dark));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.08);
+            border-color: rgba(212,175,55,0.3);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--pink-soft) 0%, var(--pink) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 32px;
+            transition: all 0.4s ease;
+        }
+
+        .service-card:hover .service-icon {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            transform: scale(1.1);
+        }
+
+        .service-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--black);
+        }
+
+        .service-card p {
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--gray);
+            margin-bottom: 25px;
+        }
+
+        .book-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 32px;
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold-dark);
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            width: 100%;
+        }
+
+        .book-btn:hover {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            color: var(--white);
+            border-color: transparent;
+            transform: scale(1.02);
+        }
+
+        /* Reviews Section */
+        .reviews {
+            background: linear-gradient(135deg, var(--cream) 0%, var(--pink-soft) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reviews::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(212,175,55,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .reviews-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .rating-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: var(--white);
+            padding: 20px 40px;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+        }
+
+        .rating-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 600;
+            color: var(--black);
+        }
+
+        .rating-stars {
+            color: var(--gold);
+            font-size: 24px;
+            letter-spacing: 2px;
+        }
+
+        .rating-count {
+            font-size: 14px;
+            color: var(--gray);
+            margin-top: 5px;
+        }
+
+        .reviews-slider {
+            max-width: 1000px;
+            margin: 0 auto;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .reviews-track {
+            display: flex;
+            gap: 30px;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .review-card {
+            min-width: calc(33.333% - 20px);
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+            transition: all 0.4s ease;
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .review-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .review-meta h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--black);
+            margin-bottom: 5px;
+        }
+
+        .review-stars {
+            color: var(--gold);
+            font-size: 14px;
+        }
+
+        .review-card p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: var(--gray);
+            font-style: italic;
+        }
+
+        .review-quote {
+            font-size: 60px;
+            color: var(--pink);
+            line-height: 1;
+            margin-bottom: -20px;
+            font-family: 'Georgia', serif;
+        }
+
+        .slider-dots {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 40px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(212,175,55,0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: var(--gold);
+            transform: scale(1.2);
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--white);
+            position: relative;
+        }
+
+        .contact-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .contact-card {
+            background: var(--off-white);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(212,175,55,0.1);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            border-color: rgba(212,175,55,0.3);
+        }
+
+        .contact-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--pink-soft) 0%, var(--pink) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 28px;
+            transition: all 0.4s ease;
+        }
+
+        .contact-card:hover .contact-icon {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        .contact-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--black);
+        }
+
+        .contact-card p, .contact-card a {
+            font-size: 15px;
+            line-height: 1.8;
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-card a:hover {
+            color: var(--gold-dark);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--black);
+            color: var(--white);
+            padding: 60px 5% 30px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .footer-info {
+            margin-bottom: 30px;
+        }
+
+        .footer-info p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 10px;
+        }
+
+        .footer-info a {
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .footer-info a:hover {
+            color: var(--pink);
+        }
+
+        .footer-divider {
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--gold), var(--pink-dark));
+            margin: 30px auto;
+            border-radius: 2px;
+        }
+
+        .footer-bottom {
+            font-size: 13px;
+            color: rgba(255,255,255,0.5);
+            letter-spacing: 1px;
+        }
+
+        /* Booking Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal {
+            background: var(--white);
+            border-radius: 30px;
+            padding: 50px;
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            transform: scale(0.9) translateY(20px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 40px 80px rgba(0,0,0,0.2);
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: var(--off-white);
+            border-radius: 50%;
+            color: var(--gray);
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            background: var(--pink);
+            color: var(--black);
+            transform: rotate(90deg);
+        }
+
+        .modal-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--pink-soft) 0%, var(--pink) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 36px;
+        }
+
+        .modal h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: var(--black);
+            margin-bottom: 10px;
+        }
+
+        .modal > p {
+            color: var(--gray);
+            margin-bottom: 35px;
+            font-size: 15px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .modal-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 18px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.4s ease;
+        }
+
+        .modal-btn.call {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            color: var(--white);
+            box-shadow: 0 10px 30px rgba(212,175,55,0.3);
+        }
+
+        .modal-btn.whatsapp {
+            background: #25D366;
+            color: white;
+            box-shadow: 0 10px 30px rgba(37,211,102,0.3);
+        }
+
+        .modal-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .modal-note {
+            margin-top: 25px;
+            padding: 15px;
+            background: var(--off-white);
+            border-radius: 12px;
+            font-size: 13px;
+            color: var(--gray);
+        }
+
+        .modal-note strong {
+            color: var(--gold-dark);
+        }
+
+        /* Mobile Navigation Panel */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 350px;
+            height: 100vh;
+            background: var(--white);
+            padding: 100px 40px;
+            transition: right 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 2000;
+            box-shadow: -10px 0 40px rgba(0,0,0,0.1);
+        }
+
+        .mobile-nav.active {
+            right: 0;
+        }
+
+        .mobile-nav ul {
+            list-style: none;
+        }
+
+        .mobile-nav li {
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateX(20px);
+            transition: all 0.4s ease;
+        }
+
+        .mobile-nav.active li {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .mobile-nav.active li:nth-child(1) { transition-delay: 0.1s; }
+        .mobile-nav.active li:nth-child(2) { transition-delay: 0.2s; }
+        .mobile-nav.active li:nth-child(3) { transition-delay: 0.3s; }
+        .mobile-nav.active li:nth-child(4) { transition-delay: 0.4s; }
+
+        .mobile-nav a {
+            color: var(--black);
+            text-decoration: none;
+            font-size: 18px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            display: block;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(212,175,55,0.1);
+        }
+
+        .mobile-nav a:hover {
+            color: var(--gold);
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            z-index: 1500;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .overlay.active {
+            display: block;
+            opacity: 1;
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .about-container {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+
+            .about-image {
+                order: -1;
+                max-width: 600px;
+                margin: 0 auto;
+            }
+
+            .about-image img {
+                height: 400px;
+            }
+
+            .review-card {
+                min-width: calc(50% - 15px);
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+                margin: 50px auto 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links, .nav-cta {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: flex;
+            }
+
+            .logo-text {
+                font-size: 24px;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            .review-card {
+                min-width: 100%;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+
+            .modal {
+                padding: 40px 30px;
+            }
+
+            section {
+                padding: 80px 5%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 36px;
+            }
+
+            .rating-box {
+                padding: 15px 25px;
+            }
+
+            .rating-number {
+                font-size: 36px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <a href="#" class="logo-text">
+            <div class="logo-icon">✦</div>
+            Angel Beauty Care
+        </a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="nav-cta" onclick="openModal()">Book Now</button>
+        <div class="mobile-menu" id="mobileMenu" onclick="toggleMobileNav()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation -->
+    <div class="overlay" id="overlay" onclick="toggleMobileNav()"></div>
+    <div class="mobile-nav" id="mobileNav">
+        <ul>
+            <li><a href="#home" onclick="toggleMobileNav()">Home</a></li>
+            <li><a href="#about" onclick="toggleMobileNav()">About</a></li>
+            <li><a href="#services" onclick="toggleMobileNav()">Services</a></li>
+            <li><a href="#reviews" onclick="toggleMobileNav()">Reviews</a></li>
+            <li><a href="#contact" onclick="toggleMobileNav()">Contact</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="hero-tag">Premium Beauty Destination</p>
+            <h1 class="hero-title">Angel <span>Beauty Care</span></h1>
+            <p class="hero-subtitle">Where elegance meets expertise in the heart of Haldwani</p>
+            <button class="hero-cta" onclick="openModal()">
+                Book Appointment
+                <span>→</span>
+            </button>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="section-header fade-in">
+            <span class="section-tag">About Us</span>
+            <h2 class="section-title">Our Story</h2>
+        </div>
+        <div class="about-container">
+            <div class="about-content fade-in">
+                <h3>Your Beauty, Our <span>Passion</span></h3>
+                <p>Welcome to Angel Beauty Care, Haldwani's premier destination for luxury beauty services. We specialize in transforming your look with expert precision and artistic flair.</p>
+                <p>Our team of skilled professionals brings years of experience in bridal makeup, skincare, and hair styling. Whether you're preparing for your wedding day or seeking routine beauty care, we ensure every visit leaves you feeling radiant and confident.</p>
+                <div class="about-features">
+                    <div class="feature-box">
+                        <div class="icon">✦</div>
+                        <h4>Expert Team</h4>
+                    </div>
+                    <div class="feature-box">
+                        <div class="icon">◆</div>
+                        <h4>Premium Products</h4>
+                    </div>
+                    <div class="feature-box">
+                        <div class="icon">❋</div>
+                        <h4>Luxury Ambiance</h4>
+                    </div>
+                    <div class="feature-box">
+                        <div class="icon">✧</div>
+                        <h4>Bridal Specialists</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image fade-in">
+                <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&q=80" alt="Angel Beauty Care Salon">
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="section-header fade-in">
+            <span class="section-tag">Our Services</span>
+            <h2 class="section-title">Beauty Services</h2>
+        </div>
+        <div class="services-grid">
+            <!-- Service 1 -->
+            <div class="service-card fade-in">
+                <div class="service-icon">🧵</div>
+                <h3>Eyebrow Threading</h3>
+                <p>Precision hair removal technique for perfectly defined brows</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="service-card fade-in">
+                <div class="service-icon">✨</div>
+                <h3>Eyebrow Beautification</h3>
+                <p>Complete brow enhancement including tinting and shaping</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="service-card fade-in">
+                <div class="service-icon">👁️</div>
+                <h3>Eyelashes</h3>
+                <p>Extensions, lifts, and tinting for stunning eye enhancement</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 4 -->
+            <div class="service-card fade-in">
+                <div class="service-icon">☀️</div>
+                <h3>Tanning</h3>
+                <p>Safe, sunless tanning for a natural golden glow</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 5 -->
+            <div class="service-card fade-in">
+                <div class="service-icon">✨</div>
+                <h3>Skin Care</h3>
+                <p>Comprehensive treatments for radiant, healthy skin</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 6 -->
+            <div class="service-card fade-in">
+                <div class="service-icon">👰</div>
+                <h3>Bridal Services</h3>
+                <p>Complete bridal packages for your special day</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 7 -->
+            <div class="service-card fade-in">
+                <div class="service-icon">🖋️</div>
+                <h3>Permanent Makeup</h3>
+                <p>Long-lasting cosmetic solutions for effortless beauty</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 8 -->
+            <div class="service-card fade-in">
+                <div class="service-icon">🦶</div>
+                <h3>Pedicure</h3>
+                <p>Luxury foot care with massage and nail beautification</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 9 -->
+            <div class="service-card fade-in">
+                <div class="service-icon">🧖‍♀️</div>
+                <h3>Facials</h3>
+                <p>Rejuvenating facial treatments for all skin types</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 10 -->
+            <div class="service-card fade-in">
+                <div class="service-icon">✂️</div>
+                <h3>Haircut</h3>
+                <p>Precision cuts tailored to your face shape and style</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 11 -->
+            <div class="service-card fade-in">
+                <div class="service-icon">💨</div>
+                <h3>Blow Dry</h3>
+                <p>Professional styling for voluminous, sleek results</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 12 -->
+            <div class="service-card fade-in">
+                <div class="service-icon">🦋</div>
+                <h3>Hair Extensions</h3>
+                <p>Premium extensions for added length and volume</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 13 -->
+            <div class="service-card fade-in">
+                <div class="service-icon">🌸</div>
+                <h3>Body Waxing</h3>
+                <p>Smooth, long-lasting hair removal for all body areas</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 14 -->
+            <div class="service-card fade-in">
+                <div class="service-icon">📱</div>
+                <h3>Online Booking</h3>
+                <p>Convenient digital scheduling for all services</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 15 -->
+            <div class="service-card fade-in">
+                <div class="service-icon">🌿</div>
+                <h3>Brazilian Waxing</h3>
+                <p>Expert intimate waxing with premium products</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 16 -->
+            <div class="service-card fade-in">
+                <div class="service-icon">💆</div>
+                <h3>Massage</h3>
+                <p>Relaxing therapeutic massage treatments</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 17 -->
+            <div class="service-card fade-in">
+                <div class="service-icon">✦</div>
+                <h3>Acne Treatments</h3>
+                <p>Advanced solutions for clear, healthy skin</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 18 -->
+            <div class="service-card fade-in">
+                <div class="service-icon">💄</div>
+                <h3>Make-up</h3>
+                <p>Professional makeup for all occasions</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 19 -->
+            <div class="service-card fade-in">
+                <div class="service-icon">🎨</div>
+                <h3>Make-up Services</h3>
+                <p>Complete makeup artistry and consultation</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 20 -->
+            <div class="service-card fade-in">
+                <div class="service-icon">💅</div>
+                <h3>Manicure</h3>
+                <p>Luxury nail care with massage and polish</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 21 -->
+            <div class="service-card fade-in">
+                <div class="service-icon">🚗</div>
+                <h3>Mobile Salon</h3>
+                <p>Professional services at your location</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 22 -->
+            <div class="service-card fade-in">
+                <div class="service-icon">🌸</div>
+                <h3>Waxing</h3>
+                <p>Full-body waxing with gentle techniques</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 23 -->
+            <div class="service-card fade-in">
+                <div class="service-icon">💒</div>
+                <h3>Wedding Preparation</h3>
+                <p>Complete bridal and event beauty packages</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 24 -->
+            <div class="service-card fade-in">
+                <div class="service-icon">🧴</div>
+                <h3>Shampoo & Conditioning</h3>
+                <p>Therapeutic hair treatments for healthy locks</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+
+            <!-- Service 25 -->
+            <div class="service-card fade-in">
+                <div class="service-icon">💇‍♀️</div>
+                <h3>Hairstyling</h3>
+                <p>Creative styling for events and daily looks</p>
+                <button class="book-btn" onclick="openModal()">Book Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews" id="reviews">
+        <div class="reviews-header fade-in">
+            <div class="rating-box">
+                <span class="rating-number">4.9</span>
+                <div>
+                    <div class="rating-stars">★★★★★</div>
+                    <div class="rating-count">559 Reviews</div>
+                </div>
+            </div>
+            <span class="section-tag">Testimonials</span>
+            <h2 class="section-title">What Clients Say</h2>
+        </div>
+        <div class="reviews-slider fade-in">
+            <div class="reviews-track" id="reviewsTrack">
+                <!-- Review 1 -->
+                <div class="review-card">
+                    <div class="review-quote">"</div>
+                    <div class="review-header">
+                        <div class="review-avatar">A</div>
+                        <div class="review-meta">
+                            <h4>Anjali Sharma</h4>
+                            <div class="review-stars">★★★★★</div>
+                        </div>
+                    </div>
+                    <p>Very professional service and great experience. Highly recommended for anyone looking for quality beauty treatments.</p>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="review-card">
+                    <div class="review-quote">"</div>
+                    <div class="review-header">
+                        <div class="review-avatar">P</div>
+                        <div class="review-meta">
+                            <h4>Priya Patel</h4>
+                            <div class="review-stars">★★★★★</div>
+                        </div>
+                    </div>
+                    <p>Hygienic salon and very relaxing services. Staff is very skilled and friendly. Will definitely visit again!</p>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="review-card">
+                    <div class="review-quote">"</div>
+                    <div class="review-header">
+                        <div class="review-avatar">R</div>
+                        <div class="review-meta">
+                            <h4>Ritu Joshi</h4>
+                            <div class="review-stars">★★★★★</div>
+                        </div>
+                    </div>
+                    <p>Excellent bridal makeup and friendly staff. Loved the experience and felt like a princess on my wedding day.</p>
+                </div>
+
+                <!-- Duplicate for infinite scroll -->
+                <div class="review-card">
+                    <div class="review-quote">"</div>
+                    <div class="review-header">
+                        <div class="review-avatar">A</div>
+                        <div class="review-meta">
+                            <h4>Anjali Sharma</h4>
+                            <div class="review-stars">★★★★★</div>
+                        </div>
+                    </div>
+                    <p>Very professional service and great experience. Highly recommended for anyone looking for quality beauty treatments.</p>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-quote">"</div>
+                    <div class="review-header">
+                        <div class="review-avatar">P</div>
+                        <div class="review-meta">
+                            <h4>Priya Patel</h4>
+                            <div class="review-stars">★★★★★</div>
+                        </div>
+                    </div>
+                    <p>Hygienic salon and very relaxing services. Staff is very skilled and friendly. Will definitely visit again!</p>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-quote">"</div>
+                    <div class="review-header">
+                        <div class="review-avatar">R</div>
+                        <div class="review-meta">
+                            <h4>Ritu Joshi</h4>
+                            <div class="review-stars">★★★★★</div>
+                        </div>
+                    </div>
+                    <p>Excellent bridal makeup and friendly staff. Loved the experience and felt like a princess on my wedding day.</p>
+                </div>
+            </div>
+        </div>
+        <div class="slider-dots">
+            <div class="dot active" onclick="goToSlide(0)"></div>
+            <div class="dot" onclick="goToSlide(1)"></div>
+            <div class="dot" onclick="goToSlide(2)"></div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="section-header fade-in">
+            <span class="section-tag">Visit Us</span>
+            <h2 class="section-title">Get in Touch</h2>
+        </div>
+        <div class="contact-container">
+            <div class="contact-grid fade-in">
+                <div class="contact-card">
+                    <div class="contact-icon">📍</div>
+                    <h3>Address</h3>
+                    <p>House no 3, Lal Danth Bypass Rd<br>Radha Krishna Puram, Heera Nagar<br>Haldwani, Uttarakhand 263139</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">📞</div>
+                    <h3>Phone</h3>
+                    <a href="tel:+919311172693">+91 9311172693</a>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">🕒</div>
+                    <h3>Opening Hours</h3>
+                    <p>Open – Closes 8 PM<br>Monday to Sunday</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">Angel Beauty Care</div>
+            <div class="footer-info">
+                <p>House no 3, Lal Danth Bypass Rd, Radha Krishna Puram</p>
+                <p>Heera Nagar, Haldwani, Uttarakhand 263139</p>
+                <a href="tel:+919311172693">+91 9311172693</a>
+            </div>
+            <div class="footer-divider"></div>
+            <div class="footer-bottom">
+                © 2024 Angel Beauty Care. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <div class="modal-icon">📞</div>
+            <h3>Book Your Appointment</h3>
+            <p>Choose your preferred way to book instantly</p>
+            <div class="modal-buttons">
+                <a href="tel:9311172693" class="modal-btn call">
+                    <span>📱</span> Call Now: 9311172693
+                </a>
+                <a href="https://wa.me/919311172693" target="_blank" class="modal-btn whatsapp">
+                    <span>💬</span> WhatsApp: 9311172693
+                </a>
+            </div>
+            <div class="modal-note">
+                <strong>Open Hours:</strong> Daily until 8 PM<br>
+                Walk-ins welcome, appointments preferred
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile navigation
+        function toggleMobileNav() {
+            const mobileNav = document.getElementById('mobileNav');
+            const overlay = document.getElementById('overlay');
+            const mobileMenu = document.getElementById('mobileMenu');
+            
+            mobileNav.classList.toggle('active');
+            overlay.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+            
+            if (mobileNav.classList.contains('active')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = '';
+            }
+        }
+
+        // Modal functions
+        function openModal() {
+            const modal = document.getElementById('modal');
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('modal');
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Reviews Slider
+        let currentSlide = 0;
+        const track = document.getElementById('reviewsTrack');
+        const dots = document.querySelectorAll('.dot');
+        const totalSlides = 3;
+        let autoSlideInterval;
+
+        function updateSlider() {
+            const cardWidth = document.querySelector('.review-card').offsetWidth + 30;
+            track.style.transform = `translateX(-${currentSlide * cardWidth}px)`;
+            
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlider();
+            resetAutoSlide();
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateSlider();
+        }
+
+        function startAutoSlide() {
+            autoSlideInterval = setInterval(nextSlide, 4000);
+        }
+
+        function resetAutoSlide() {
+            clearInterval(autoSlideInterval);
+            startAutoSlide();
+        }
+
+        // Initialize slider
+        startAutoSlide();
+
+        // Handle resize
+        window.addEventListener('resize', updateSlider);
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
